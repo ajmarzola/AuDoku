@@ -19,7 +19,7 @@ A adoção do MAUI é condicional à avaliação inicial da qualidade visual, in
 ## Pré-requisitos
 
 - Windows com Visual Studio 2026 e workload **Desenvolvimento de interface do usuário de aplicativo multiplataforma .NET**, incluindo Android e Windows.
-- SDK .NET **11.0.101** ou patch estável compatível da faixa 11.0.1xx. O `global.json` impede seleção de SDK preview.
+- SDK .NET **11.0.101** ou patch estável compatível da faixa 11.0.1xx. O `global.json` usa `latestPatch` na mesma feature band e impede seleção de SDK preview.
 - Workloads `android` e `maui-windows` para .NET 11, incluindo os packs MAUI para Android e Windows.
 - Android SDK com plataforma API 37 e build-tools 37.0.0, e Microsoft OpenJDK 21 compatível com o workload instalado.
 - Windows SDK 10.0.19041.0 ou compatível com o TFM configurado e componentes WinUI/Windows App SDK fornecidos pela infraestrutura MAUI.
@@ -54,8 +54,8 @@ tools/
   AuDoku.Tools/      # Console mínimo para futuras ferramentas de desenvolvimento
 docs/
   gdd/              # Reservado; apenas .gitkeep
-  architecture/     # Reservado; apenas .gitkeep
-  adr/              # Reservado; apenas .gitkeep
+  architecture/     # Arquitetura vigente
+  adr/              # Registro de decisões arquiteturais
 ```
 
 A solução usa o formato tradicional `.sln`, com Solution Folders `src`, `tests` e `tools`.
@@ -131,8 +131,12 @@ Core e Tools não possuem pacotes diretos. As versões dos pacotes são estávei
 
 ## Git e documentação
 
-Os diretórios de documentação estão preservados por `.gitkeep`; GDD e ADRs não foram elaborados. O `.gitignore` cobre artefatos .NET/MAUI/Visual Studio, arquivos locais de usuário e chaves privadas de assinatura. Não versionar certificados, keystores ou segredos.
+O `.gitignore` cobre artefatos .NET/MAUI/Visual Studio, pacotes Android gerados, arquivos locais de usuário e chaves privadas de assinatura. Não versionar certificados privados, keystores ou segredos.
 
-O relatório da entrega está em [docs/001-estrutura-inicial.md](docs/001-estrutura-inicial.md).
+- [Arquitetura vigente](docs/architecture/README.md).
+- [Decisões arquiteturais (ADRs)](docs/adr/README.md).
+- [Relatório da entrega 001](docs/001-estrutura-inicial.md): histórico da implementação e das validações locais reportadas pelo Codex.
+
+O GDD permanece reservado para documentação funcional. A orientação retrato e a integração com Google Play Games ainda não foram implementadas. A execução interativa do App e a descoberta de testes no Test Explorer não foram verificadas manualmente. Os resultados de build e testes documentados referem-se à execução local reportada na entrega 001; não equivalem à validação da PoC.
 
 Referências oficiais: [.NET 11](https://dotnet.microsoft.com/en-us/download/dotnet/11.0), [instalação do MAUI](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?view=net-maui-11.0) e [plataformas suportadas](https://learn.microsoft.com/en-us/dotnet/maui/supported-platforms).
