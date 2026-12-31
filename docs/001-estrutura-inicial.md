@@ -2,6 +2,8 @@
 
 Data: 30/12/2026 (America/Sao_Paulo).
 
+> Registro histórico da execução local do Codex, anterior ao commit inicial da solução. Os resultados de compilação e testes abaixo são os reportados naquela execução, não uma nova execução de CI ou validação independente. A estrutura foi posteriormente versionada no commit [c0b18f4](https://github.com/ajmarzola/AuDoku/commit/c0b18f4f9f0ea6ec747f80f04b001f923fe7d4b3). Consulte a [arquitetura vigente](architecture/README.md) e os [ADRs](adr/README.md) para as decisões consolidadas.
+
 ## Implementação
 
 Criada a solução tradicional `AuDoku.sln` com quatro projetos agrupados em Solution Folders `src`, `tests` e `tools`. O Core permanece sem classes de domínio e sem referências externas. O console imprime apenas `AuDoku.Tools`. O projeto de testes contém um único smoke test de carregamento do Core.
@@ -198,7 +200,7 @@ Não foram ocultados erros ou desabilitadas validações para obter as compilaç
 | 18 | Diretórios de documentação criados | Atendido, com .gitkeep |
 | 19 | Nenhuma funcionalidade fora do escopo | Atendido |
 
-## Estado do Git e encerramento
+## Estado do Git ao término da execução local e encerramento
 
 Repositório Git existente preservado. O README foi modificado; solução, projetos, `.gitignore`, `global.json` e documentação são arquivos novos ainda não adicionados ao índice. `.vs`, bin, obj e arquivos de assinatura não aparecem entre os arquivos a versionar. Não foram criados commits, configurados remotos ou realizados pushes.
 
