@@ -493,3 +493,8 @@ $RECYCLE.BIN/
 *.key
 *.pem
 *.p12
+
+# Pacotes Android gerados para instalação e distribuição
+*.apk
+*.aab
+*.apks
